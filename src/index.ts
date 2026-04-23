@@ -2,8 +2,10 @@ import { Users } from './services/users';
 import { Logger } from './services/logger';
 import { createIoCContainer } from './ioc';
 
-import type { User } from './types';
 import type IoCContainer from 'ioc-lite';
+import type { AppDependencies, User } from './types';
+
+const ioc: IoCContainer<AppDependencies> = createIoCContainer();
 
 const renderUsers = async (usersService: Users) => {
   const users = await usersService.getUsers();
@@ -18,7 +20,7 @@ const renderUsers = async (usersService: Users) => {
 };
 
 
-const app = (ioc: IoCContainer<any>) => {
+const app = () => {
   const usersService = ioc.resolve('users') as Users;
 
   renderUsers(usersService);
@@ -28,10 +30,10 @@ window.onload = () => {
   const config = (window as any).__CONFIG__;
    delete (window as any).__CONFIG__;
 
-  const ioc = createIoCContainer(config.api);
+  ioc.register('apiConfig', config.api);
   const logger = ioc.resolve('logger') as Logger;
-  
+
   logger.info('Page is loaded.');
 
-  app(ioc);
+  app();
 };
