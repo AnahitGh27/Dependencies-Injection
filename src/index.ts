@@ -20,9 +20,7 @@ const renderUsers = async (usersService: Users) => {
 };
 
 
-const app = () => {
-  const usersService = ioc.resolve('users') as Users;
-
+const app = (usersService: Users) => {
   renderUsers(usersService);
 };
 
@@ -32,8 +30,9 @@ window.onload = () => {
 
   ioc.register('apiConfig', config.api);
   const logger = ioc.resolve('logger') as Logger;
+  const usersService = ioc.resolve('users') as Users;
 
   logger.info('Page is loaded.');
 
-  app();
+  app(usersService);
 };
